@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>The Trade Room</title>
+  <style>
+    :root {
+      --bg: #03050a;
+      --ink: #f6f7fb;
+      --gold: #d7c4a1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 72% 22% at 50% -4%, rgba(86, 150, 230, 0.32), transparent 64%),
+        radial-gradient(ellipse 36% 14% at 50% 8%, rgba(215, 196, 161, 0.08), transparent 70%),
+        linear-gradient(180deg, #070b13 0%, #04060c 42%, #03050a 100%);
+    }
+
+    .page {
+      width: min(440px, 100%);
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      padding-top: 22px;
+      margin-bottom: 6px;
+    }
+
+    .logo {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 22px rgba(48, 128, 214, 0.45));
+    }
+
+    .badge {
+      width: fit-content;
+      margin: 14px auto 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px 8px 12px;
+      border-radius: 999px;
+      color: #8ec4ff;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1.05px;
+      background: linear-gradient(180deg, rgba(18, 34, 56, 0.92), rgba(8, 14, 24, 0.92));
+      border: 1px solid rgba(120, 176, 235, 0.55);
+      box-shadow: 0 0 24px rgba(45, 130, 220, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 38px;
+      line-height: 0.98;
+      letter-spacing: -1.2px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #ffffff 30%, #d5dbe4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      text-align: center;
+      color: #d4dae3;
+      font-size: 16.5px;
+      line-height: 1.55;
+      max-width: 340px;
+      margin: 0 auto 26px;
+    }
+
+    .cta {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      text-decoration: none;
+      color: #fff;
+      border-radius: 16px;
+      padding: 17px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      background: linear-gradient(180deg, #5aafff 0%, #1d78f0 42%, #125fcc 100%);
+      border: 1px solid rgba(226, 206, 168, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -10px 18px rgba(8, 40, 110, 0.28),
+        0 0 0 1px rgba(30, 110, 220, 0.25),
+        0 12px 28px rgba(20, 96, 210, 0.42);
+      animation: glow 2.8s ease-in-out infinite;
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 46%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -60%;
+      width: 42%;
+      height: 180%;
+      background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.08) 35%, rgba(255, 248, 230, 0.55) 50%, rgba(255, 255, 255, 0.08) 65%, transparent 100%);
+      transform: rotate(18deg);
+      animation: shine 2.8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cta span,
+    .cta svg { position: relative; z-index: 3; }
+
+    .cta:active { transform: translateY(1px) scale(0.992); }
+
+    @keyframes shine {
+      0%, 18% { left: -60%; }
+      62%, 100% { left: 130%; }
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.38),
+          inset 0 -10px 18px rgba(8, 40, 110, 0.28),
+          0 0 0 1px rgba(30, 110, 220, 0.25),
+          0 12px 28px rgba(20, 96, 210, 0.38);
+      }
+      50% {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.42),
+          inset 0 -10px 18px rgba(8, 40, 110, 0.28),
+          0 0 0 1px rgba(215, 196, 161, 0.35),
+          0 14px 36px rgba(40, 130, 240, 0.55);
+      }
+    }
+
+    .meta, .hint {
+      text-align: center;
+      color: #8d97a6;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+      margin-top: 13px;
+    }
+
+    .card {
+      margin-top: 26px;
+      padding: 26px 16px 8px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015)), #0b1017;
+      border: 1px solid rgba(215, 196, 161, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 20px 44px rgba(0, 0, 0, 0.32);
+    }
+
+    .card h2 {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 780;
+      letter-spacing: -0.35px;
+      margin-bottom: 8px;
+    }
+
+    .rule {
+      width: 42px;
+      height: 1px;
+      margin: 0 auto 6px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+      font-size: 15.4px;
+      font-weight: 520;
+      letter-spacing: -0.15px;
+    }
+
+    .item:last-child { border-bottom: 0; }
+
+    .icon {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .second-cta { margin-top: 22px; }
+
+    .disclaimer {
+      margin-top: 26px;
+      border-radius: 16px;
+      padding: 14px 14px 14px 12px;
+      display: flex;
+      gap: 10px;
+      color: #b8c0cb;
+      font-size: 13px;
+      line-height: 1.55;
+      background: rgba(7, 10, 16, 0.82);
+      border: 1px solid rgba(215, 196, 161, 0.16);
+    }
+
+    .warn { flex: 0 0 18px; margin-top: 1px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="logo-wrap">
+      <img class="logo" src="logo.png" alt="The Trade Room" />
+    </div>
+
+    <div class="badge">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <rect x="1.2" y="8.2" width="3" height="5.6" rx="0.7" fill="#6ea8ff"/>
+        <rect x="6.4" y="5.2" width="3" height="8.6" rx="0.7" fill="#d7c4a1"/>
+        <rect x="11.6" y="2.2" width="3" height="11.6" rx="0.7" fill="#f4f7fb"/>
+      </svg>
+      TRADING LEARNING COMMUNITY
+    </div>
+
+    <h1>THE TRADE ROOM</h1>
+    <p class="lead">Learn market concepts, chart reading and risk-management basics through our Telegram community.</p>
+
+    <a class="cta" href="https://t.me/+IWEkZNRp0IAwNWU1">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M21.5 3.5 L2.8 10.6 C1.6 11.1 1.6 12.8 2.9 13.2 L7.4 14.7 L9.1 19.8 C9.5 21 11.1 21.3 11.9 20.3 L14.4 17.2 L18.8 20.5 C19.8 21.2 21.2 20.6 21.4 19.4 L23.2 5.1 C23.4 3.7 22 2.8 21.5 3.5 Z" fill="white"/>
+        <path d="M9.2 14.6 L18.8 7.4" stroke="#1d78f0" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span>JOIN FREE TELEGRAM CHANNEL</span>
+    </a>
+    <p class="meta">Free access • Educational content • Telegram</p>
+
+    <section class="card">
+      <h2>What You Can Explore</h2>
+      <div class="rule"></div>
+
+      <div class="item">
+        <span class="icon">
+          <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><rect x="2.2" y="11" width="4" height="8" rx="1" fill="#6ea8ff"/><rect x="9" y="7" width="4" height="12" rx="1" fill="#d7c4a1"/><rect x="15.8" y="3" width="4" height="16" rx="1" fill="#f2f5f8"/></svg>
+        </span>
+        Market analysis and educational discussions
+      </div>
+      <div class="item">
+        <span class="icon">
+          <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><path d="M3 15.6 L8 10.4 L12 13.2 L19 5.4" stroke="#d7c4a1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.3 5.4 H19 V10" stroke="#d7c4a1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Nifty &amp; market chart-reading concepts
+      </div>
+      <div class="item">
+        <span class="icon">
+          <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11.2" r="7.2" stroke="#e8d7b8" stroke-width="1.7"/><circle cx="11" cy="11.2" r="3.6" stroke="#8ec4ff" stroke-width="1.7"/><circle cx="11" cy="11.2" r="1.3" fill="#f6f7fb"/></svg>
+        </span>
+        Technical-analysis learning concepts
+      </div>
+      <div class="item">
+        <span class="icon">
+          <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><path d="M11 2.8 L17.6 5.4 V10.6 C17.6 14.4 14.8 17.6 11 19.1 C7.2 17.6 4.4 14.4 4.4 10.6 V5.4 L11 2.8Z" fill="#eef2f7"/><path d="M11 7 V12" stroke="#c9a36a" stroke-width="1.5" stroke-linecap="round"/><circle cx="11" cy="14.1" r="0.8" fill="#c9a36a"/></svg>
+        </span>
+        Risk-management and trading awareness
+      </div>
+      <div class="item">
+        <span class="icon">
+          <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><path d="M11 3.2 L12.5 8.2 H17.8 L13.5 11.2 L15 16.4 L11 13.4 L7 16.4 L8.5 11.2 L4.2 8.2 H9.5 L11 3.2Z" fill="#d7c4a1"/></svg>
+        </span>
+        Regular educational market updates
+      </div>
+    </section>
+
+    <a class="cta second-cta" href="https://t.me/+IWEkZNRp0IAwNWU1">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M21.5 3.5 L2.8 10.6 C1.6 11.1 1.6 12.8 2.9 13.2 L7.4 14.7 L9.1 19.8 C9.5 21 11.1 21.3 11.9 20.3 L14.4 17.2 L18.8 20.5 C19.8 21.2 21.2 20.6 21.4 19.4 L23.2 5.1 C23.4 3.7 22 2.8 21.5 3.5 Z" fill="white"/>
+        <path d="M9.2 14.6 L18.8 7.4" stroke="#1d78f0" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span>JOIN FREE TELEGRAM CHANNEL</span>
+    </a>
+    <p class="hint">Tap the button above to continue</p>
+
+    <div class="disclaimer">
+      <svg class="warn" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M9 1.5 L17.1 16.3 H0.9 L9 1.5Z" fill="#e2c98a"/>
+        <path d="M9 6.3 V10.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="9" cy="13" r="0.8" fill="#1a1a1a"/>
+      </svg>
+      <p>Educational purpose only. Trading and investing involve risk. Please make decisions according to your own research and risk tolerance.</p>
+    </div>
+  </main>
+</body>
+</html>
